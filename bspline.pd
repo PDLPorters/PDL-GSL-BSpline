@@ -151,18 +151,17 @@ sub bspline_fit {
     my $ncoeffs = $opts->{ncoeffs};
     if (defined $yfit) {
         if (defined $yderiv) {
-            PDL::GSL::Bspline::bspline_linear_fit_meat2($x,$y,$x,$yfit,$yderiv,$yerr,
-                                                        $yderiv_err,$ncoeffs,$k);
-        }
-        else {
-            PDL::GSL::Bspline::bspline_linear_fit_meat1($x,$y,$x,$yfit,$yerr,
-                                                        $ncoeffs,$k);
+            PDL::GSL::Bspline::bspline_linear_fit_meat2($x,$y,$x,
+              $yfit,$yderiv,$yderiv_err,$yerr,$ncoeffs,$k);
+        } else {
+            PDL::GSL::Bspline::bspline_linear_fit_meat1($x,$y,$x,
+              $yfit,$yerr,$ncoeffs,$k);
         }
     }
     else {
         if (defined $yderiv) {
-            PDL::GSL::Bspline::bspline_linear_fit_meat3($x,$y,$x,$yderiv,
-                                                        $yderiv_err,$ncoeffs,$k);
+            PDL::GSL::Bspline::bspline_linear_fit_meat3($x,$y,$x,
+              $yderiv,$yderiv_err,$ncoeffs,$k);
         }
     }
     my %rh = ();
@@ -212,7 +211,7 @@ pp_def('bspline_linear_fit_meat1',
 
 pp_def('bspline_linear_fit_meat2',
         Pars => 'double xin(n); double yin(n); double xout(m); double [o] yout(m);'
-          . ' double [o] yderiv(m); double [o] yout_err(m); double [o] yout_deriv_err(m)' ,
+          . ' double [o] yderiv(m); double [o] yout_deriv_err(m); double [o] yout_err(m)' ,
         OtherPars => 'int ncoeffs; int k;',
         Doc => undef,
 	Code =>'
