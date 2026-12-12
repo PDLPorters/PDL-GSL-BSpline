@@ -36,47 +36,46 @@ available.
 
 =head2 B<bspline_fit>
 
-=head3 Usage
+=for ref
 
- $result = bspline_fit($x,$y,{OPTIONS});
+Perform a linear least squares fit of the data C<$x> and C<$y>
+to a b-spline specified by C<{OPTIONS}>.
 
 Perform a linear least squares fit of the data C<$x> and C<$y>
 to a b-spline specified by C<{OPTIONS}>. The results are returned
 in the hash reference C<$result>. The I<breakpoints> or I<knots>
 are spaced uniformly on the C<$x> data.
 
-=head3 Options
+=for usage
+
+ $result = bspline_fit($x,$y,{OPTIONS});
+
+Options:
+
+=for options
 
 =over
 
-
 =item k
-
 
 The order of the polynomial for each segment is C<k-1>. 
 The default value of C<k> is C<4>.
-
 
 =item ncoeffs
 
 The number of coefficients to fit. The number of break points used
 is C<ncoeffs + 2 - k>.
 
-
 =item xout
-
 
 A pdl of points at which to evaluate the fit function, and/or
 derivative. If C<xout> is omitted, then C<x> is used.
 
-
 =item yfit
-
 
 If true, compute the fit data and return it in C<< $result->{yfit} >>.
 The estimated error is returned in C<< $result->{yerr} >>. The default
 value is C<1> (true).
-
 
 =item yderiv
 
@@ -86,26 +85,24 @@ The default value is C<undef>.
 
 =back
 
-=head3 Example
+Example:
+
+=for example
 
  use PDL;
  use PDL::GSL::Bspline;
  use PDL::GSL::RNG;
-
  my $rng = PDL::GSL::RNG->new('mt19937');
  $rng->set_seed(1);
-
  my $N = 500;
  my $x = zeroes($N)->xlinvals(0,15.0);
  my $y0 = cos($x) * exp(-0.1*$x);
  my $sigma = 0.1 * $y0;
  my $dy = $rng->ran_gaussian_var($sigma);
  my $y = $y0 + $dy;
-
  my $res = bspline_fit($x,$y, { yderiv => 1, ncoeffs => 12, k => 4 });
  wcols $x,$y0,$y,$res->{yfit},$res->{yerr},
    $res->{yderiv},$res->{yderiv_err}, "fitresult.dat";
-
 
 =head1 SEE ALSO
 
