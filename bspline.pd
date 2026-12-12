@@ -129,8 +129,6 @@ The GSL bspline code was written by Patrick Alken and Rhys Ulerich
 
 =cut
 
-$PDL::onlinedoc->scan(__FILE__) if $PDL::onlinedoc;
-
 sub bspline_fit {
     my ($x,$y,$iopts) = @_;
     my ($yfit,$yerr,$yderiv,$yderiv_err,$xout);
