@@ -5,14 +5,6 @@
 #include <gsl/gsl_errno.h>
 #include "gslerr.h"
 
-void set_vector_from_data (double *data, size_t n, gsl_vector *v) {
-  v->size = n;
-  v->stride = 1;
-  v->block = NULL;
-  v->owner = 0;
-  v->data = data;
-}
-
 void bspline_linear_fit( double *xin, double *yin, int n, int ncoeffs, int k,
                          double *xout, double *yout, double *yout_deriv,
                          double *yout_err, double *yout_deriv_err, int nout) {
@@ -25,11 +17,8 @@ void bspline_linear_fit( double *xin, double *yin, int n, int ncoeffs, int k,
   gsl_matrix *dB = NULL;
   gsl_matrix *dB_nz = NULL;
   gsl_vector *c;
-  gsl_vector *y;
   gsl_matrix *X, *cov;
   gsl_multifit_linear_workspace *mw;
-  double chisq, Rsq, dof, tss;
-  y = (gsl_vector *) malloc(sizeof(gsl_vector));
 
   //  fprintf(stderr, "n %d, nout %d, nbreak %d, ncoeffs %d, k %d\n",n, nout, nbreak, ncoeffs, k);
   bw = gsl_bspline_alloc(k, nbreak);
@@ -39,7 +28,7 @@ void bspline_linear_fit( double *xin, double *yin, int n, int ncoeffs, int k,
     dB_nz = gsl_matrix_alloc(k, nderiv + 1);
   }
 
-  set_vector_from_data(yin, n, y);
+  gsl_vector_const_view yv = gsl_vector_const_view_array(yin, n);
 
   X = gsl_matrix_alloc(n, ncoeffs);
   c = gsl_vector_alloc(ncoeffs);
@@ -61,15 +50,8 @@ void bspline_linear_fit( double *xin, double *yin, int n, int ncoeffs, int k,
           gsl_matrix_set(X, i, j, Bj);
         }
     }
-  //  fprintf(stderr, "starting fit\n"); fflush(stderr);
-  gsl_multifit_linear(X, y, c, cov, &chisq, mw);
-  //  fprintf(stderr, "done fit\n");  fflush(stderr);
-  dof = n - ncoeffs;
-  tss = gsl_stats_tss(y->data, 1, y->size);
-  Rsq = 1.0 - chisq / tss;
-
-  //  fprintf(stderr, "chisq/dof = %e, Rsq = %f\n",
-  //          chisq / dof, Rsq);
+  double chisq;
+  gsl_multifit_linear(X, &yv.vector, c, cov, &chisq, mw);
 
   {
     double yi, yerr;
@@ -109,12 +91,9 @@ void bspline_linear_fit( double *xin, double *yin, int n, int ncoeffs, int k,
   }
 
   gsl_bspline_free(bw);
-  if (yout_deriv != NULL) {
-    gsl_matrix_free(dB);
-    gsl_matrix_free(dB_nz);
-  }
+  gsl_matrix_free(dB);
+  gsl_matrix_free(dB_nz);
   gsl_vector_free(B);
-  free(y);
   gsl_matrix_free(X);
   gsl_vector_free(c);
   gsl_matrix_free(cov);
