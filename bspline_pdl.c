@@ -1,6 +1,9 @@
-/* Use gsl library to fit bspline model to data */
-
-#define BS_T double
+#include <math.h>
+#include <gsl/gsl_bspline.h>
+#include <gsl/gsl_multifit.h>
+#include <gsl/gsl_statistics.h>
+#include <gsl/gsl_errno.h>
+#include "gslerr.h"
 
 void set_vector_from_data (double *data, size_t n, gsl_vector *v) {
   v->size = n;
@@ -10,9 +13,9 @@ void set_vector_from_data (double *data, size_t n, gsl_vector *v) {
   v->data = data;
 }
 
-void bspline_linear_fit( BS_T *xin, BS_T *yin, int n, int ncoeffs, int k,
-                         BS_T *xout, BS_T *yout, BS_T *yout_deriv,
-                         BS_T *yout_err, BS_T *yout_deriv_err, int nout) {
+void bspline_linear_fit( double *xin, double *yin, int n, int ncoeffs, int k,
+                         double *xout, double *yout, double *yout_deriv,
+                         double *yout_err, double *yout_deriv_err, int nout) {
 
   size_t nbreak = ncoeffs + 2 - k;
   int nderiv = 1; // number of derivatives to compute

@@ -22,8 +22,9 @@ $hash{LICENSE} = 'perl';
 $hash{AUTHOR} = 'John Lapeyre <jlapeyre@cpan.org>';
 push @{$hash{LIBS}}, $GSL_libs;
 $hash{INC} .= " $GSL_includes";
+$hash{OBJECT} .= ' bspline_pdl$(OBJ_EXT)';
 $hash{PREREQ_PM}  = {
-    "PDL" => 0
+    "PDL" => 0,
 };
 
 sub MY::postamble {pdlpp_postamble($package)};

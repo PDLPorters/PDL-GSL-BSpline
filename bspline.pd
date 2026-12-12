@@ -190,22 +190,9 @@ pp_addhdr('
 #include<gsl/gsl_errno.h>
 #include "gslerr.h"
 
-#include "bspline_pdl.c"
-
-/*
-#include <gsl/gsl_multifit.h>
-#include <gsl/gsl_rng.h>
-#include <gsl/gsl_randist.h>
-#include <gsl/gsl_statistics.h>
-*/
-
-/*
-#include<string.h>
-#include<math.h>
-#include<gsl/gsl_errno.h>
-#include<gsl/gsl_spline.h>
-#include "gslerr.h"
-*/
+void bspline_linear_fit( double *xin, double *yin, int n, int ncoeffs, int k,
+                         double *xout, double *yout, double *yout_deriv,
+                         double *yout_err, double *yout_deriv_err, int nout);
 
 typedef gsl_bspline_workspace GslBsplineWorkspace;
 
