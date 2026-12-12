@@ -6,3 +6,7 @@ Build
 Build.bat
 pm_to_blib*
 *.tar.gz
+Bspline.bs
+Bspline.c
+Bspline.pm
+Bspline.xs
