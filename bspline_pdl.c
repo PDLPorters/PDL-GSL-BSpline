@@ -12,21 +12,14 @@ void bspline_linear_fit( double *xin, double *yin, int n, int ncoeffs, int k,
   size_t nbreak = ncoeffs + 2 - k;
   int nderiv = 1; // number of derivatives to compute
   size_t i, j;
-  gsl_bspline_workspace *bw;
-  gsl_vector *B;
   gsl_matrix *dB = NULL;
   gsl_matrix *dB_nz = NULL;
-  gsl_vector *c;
-  gsl_matrix *X, *cov;
-  gsl_multifit_linear_workspace *mw;
-
-  //  fprintf(stderr, "n %d, nout %d, nbreak %d, ncoeffs %d, k %d\n",n, nout, nbreak, ncoeffs, k);
-  bw = gsl_bspline_alloc(k, nbreak);
-  B = gsl_vector_alloc(ncoeffs);
-  X = gsl_matrix_alloc(n, ncoeffs);
-  c = gsl_vector_alloc(ncoeffs);
-  cov = gsl_matrix_alloc(ncoeffs, ncoeffs);
-  mw = gsl_multifit_linear_alloc(n, ncoeffs);
+  gsl_bspline_workspace *bw = gsl_bspline_alloc(k, nbreak);
+  gsl_vector *B = gsl_vector_alloc(ncoeffs);
+  gsl_matrix *X = gsl_matrix_alloc(n, ncoeffs);
+  gsl_vector *c = gsl_vector_alloc(ncoeffs);
+  gsl_matrix *cov = gsl_matrix_alloc(ncoeffs, ncoeffs);
+  gsl_multifit_linear_workspace *mw = gsl_multifit_linear_alloc(n, ncoeffs);
   if (yout_deriv != NULL) {
     dB = gsl_matrix_alloc(ncoeffs, nderiv + 1);
     dB_nz = gsl_matrix_alloc(k, nderiv + 1);
