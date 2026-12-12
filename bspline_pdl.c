@@ -25,12 +25,10 @@ void bspline_linear_fit( double *xin, double *yin, int n, int ncoeffs, int k,
   gsl_matrix *dB = NULL;
   gsl_matrix *dB_nz = NULL;
   gsl_vector *c;
-  gsl_vector *x, *y;
+  gsl_vector *y;
   gsl_matrix *X, *cov;
   gsl_multifit_linear_workspace *mw;
   double chisq, Rsq, dof, tss;
-  double xmin, xmax;
-  x = (gsl_vector *) malloc(sizeof(gsl_vector));
   y = (gsl_vector *) malloc(sizeof(gsl_vector));
 
   //  fprintf(stderr, "n %d, nout %d, nbreak %d, ncoeffs %d, k %d\n",n, nout, nbreak, ncoeffs, k);
@@ -41,25 +39,20 @@ void bspline_linear_fit( double *xin, double *yin, int n, int ncoeffs, int k,
     dB_nz = gsl_matrix_alloc(k, nderiv + 1);
   }
 
-  set_vector_from_data(xin, n, x);
   set_vector_from_data(yin, n, y);
-  xmin = xin[0];
-  xmax = xin[n-1];
 
   X = gsl_matrix_alloc(n, ncoeffs);
   c = gsl_vector_alloc(ncoeffs);
   cov = gsl_matrix_alloc(ncoeffs, ncoeffs);
 
   mw = gsl_multifit_linear_alloc(n, ncoeffs);
-  gsl_bspline_init_uniform(xmin, xmax, bw);
+  gsl_bspline_init_uniform(xin[0], xin[n-1], bw);
 
   /* construct the fit matrix X */
   for (i = 0; i < n; ++i)
     {
-      double xi = gsl_vector_get(x, i);
-
       /* compute B_j(xi) for all j */
-      gsl_bspline_eval(xi, B, bw);
+      gsl_bspline_eval(xin[i], B, bw);
 
       /* fill in row i of X */
       for (j = 0; j < ncoeffs; ++j)
@@ -121,7 +114,6 @@ void bspline_linear_fit( double *xin, double *yin, int n, int ncoeffs, int k,
     gsl_matrix_free(dB_nz);
   }
   gsl_vector_free(B);
-  free(x); // Note: x and y were allocated with malloc(), not gsl_vector_alloc()
   free(y);
   gsl_matrix_free(X);
   gsl_vector_free(c);
