@@ -28,8 +28,6 @@ void bspline_linear_fit( double *xin, double *yin, int n, int ncoeffs, int k,
     dB_nz = gsl_matrix_alloc(k, nderiv + 1);
   }
 
-  gsl_vector_const_view yv = gsl_vector_const_view_array(yin, n);
-
   X = gsl_matrix_alloc(n, ncoeffs);
   c = gsl_vector_alloc(ncoeffs);
   cov = gsl_matrix_alloc(ncoeffs, ncoeffs);
@@ -43,6 +41,7 @@ void bspline_linear_fit( double *xin, double *yin, int n, int ncoeffs, int k,
     gsl_matrix_set_row(X, i, B);
   }
   double chisq;
+  gsl_vector_const_view yv = gsl_vector_const_view_array(yin, n);
   gsl_multifit_linear(X, &yv.vector, c, cov, &chisq, mw);
 
   {
@@ -50,12 +49,10 @@ void bspline_linear_fit( double *xin, double *yin, int n, int ncoeffs, int k,
 
     if ( yout_deriv != NULL ) {
       size_t istart;
-      gsl_matrix_view dB_sub;
-
       for (i = 0; i < nout; i++) {
         gsl_matrix_set_zero(dB);
         gsl_bspline_basis_deriv(xout[i], nderiv, dB_nz, &istart, bw);
-        dB_sub = gsl_matrix_submatrix(dB, istart, 0, k, nderiv + 1);
+        gsl_matrix_view dB_sub = gsl_matrix_submatrix(dB, istart, 0, k, nderiv + 1);
         gsl_matrix_memcpy(&dB_sub.matrix, dB_nz);
 
         if ( yout != NULL ) {
@@ -70,8 +67,7 @@ void bspline_linear_fit( double *xin, double *yin, int n, int ncoeffs, int k,
         yout_deriv[i] = yi;
         if (yout_deriv_err != NULL) yout_deriv_err[i] = yerr;
       }
-    }
-    else if ( yout != NULL ) {
+    } else if ( yout != NULL ) {
       for (i = 0; i < nout; i++) {
         gsl_bspline_eval(xout[i], B, bw);
         gsl_multifit_linear_est(B, c, cov, &yi, &yerr);
