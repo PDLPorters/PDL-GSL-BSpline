@@ -192,6 +192,13 @@ int bspline_linear_fit( double *xin, double *yin, int n, int ncoeffs, int k,
                          double *xout, double *yout, double *yout_deriv,
                          double *yout_err, double *yout_deriv_err, int nout);
 
+extern char pdl_gsl_bspline_errstr[100];
+extern int pdl_gsl_bspline_errno;
+extern void pdl_gsl_bspline_handler(const char * reason,
+  const char * file, int line,
+  int gsl_errno
+);
+
 typedef gsl_bspline_workspace GslBsplineWorkspace;
 
 ');
@@ -252,7 +259,6 @@ DESTROY(bspline)
 
 ');
 
-pp_add_boot('gsl_set_error_handler_off();
-');
+pp_add_boot("gsl_set_error_handler(pdl_gsl_bspline_handler);\n");
 
 pp_done();

@@ -1,4 +1,4 @@
-#include <math.h>
+#include <stdio.h>
 #include <gsl/gsl_bspline.h>
 #include <gsl/gsl_multifit.h>
 #include <gsl/gsl_statistics.h>
@@ -12,7 +12,6 @@ int bspline_linear_fit( double *xin, double *yin, int n, int ncoeffs, int k,
                          double *xout, double *yout, double *yout_deriv,
                          double *yout_err, double *yout_deriv_err, int nout) {
 
-  if (n < ncoeffs) return GSL_EINVAL; /* underdetermined, can't work */
   int status = GSL_SUCCESS;
   size_t nbreak = ncoeffs + 2 - k;
   int nderiv = 1; // number of derivatives to compute
@@ -87,4 +86,14 @@ tidyup:
   gsl_matrix_free(cov);
   gsl_multifit_linear_free(mw);
   return status;
+}
+
+char pdl_gsl_bspline_errstr[100];
+int pdl_gsl_bspline_errno;
+void pdl_gsl_bspline_handler(const char * reason,
+  const char * file, int line,
+  int gsl_errno
+) {
+  snprintf(pdl_gsl_bspline_errstr, sizeof(pdl_gsl_bspline_errstr), "%s:%d: %s", file, line, reason);
+  pdl_gsl_bspline_errno = gsl_errno;
 }
