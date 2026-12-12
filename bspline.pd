@@ -237,22 +237,17 @@ new_bspline (k,nbreak)
   size_t k
   size_t nbreak
  CODE:
-  GslBsplineWorkspace * bspline = NULL;
-  bspline = gsl_bspline_alloc(k, nbreak);
-  if (bspline == NULL){
+  if ((RETVAL = gsl_bspline_alloc(k, nbreak)) == NULL)
     barf("new_bspline: Unable to allocate bspline workspace.\n");
-  }
-  RETVAL = bspline;
  OUTPUT:
   RETVAL
 
-MODULE = PDL::GSL::Bspline PACKAGE = GslBsplineWorkspacePtr PREFIX = bspl_
+MODULE = PDL::GSL::Bspline PACKAGE = GslBsplineWorkspacePtr
 
 void
-bspl_DESTROY(bspline)
+DESTROY(bspline)
   GslBsplineWorkspace * bspline
  CODE:
-  fprintf(stderr, "Destroying bspline\n");
   gsl_bspline_free(bspline);
 
 ');
