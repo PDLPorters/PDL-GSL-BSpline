@@ -199,31 +199,34 @@ typedef gsl_bspline_workspace GslBsplineWorkspace;
 
 ');
 
+my $all_pars = 'double xin(n); double yin(n); double xout(m);';
+my $yout_pars = 'double [o] yout(m);';
+my $yerr_pars = 'double [o] yout_err(m);';
+my $yderiv_pars = 'double [o] yderiv(m); double [o] yout_deriv_err(m);';
+my %all_args = (
+  OtherPars => 'int ncoeffs; int k;',
+  Doc => undef,
+);
+
 pp_def('bspline_linear_fit_meat1',
-        Pars => 'double xin(n); double yin(n); double xout(m); double [o] yout(m);'
-          . ' double [o] yout_err(m) ' ,
-        OtherPars => 'int ncoeffs; int k;',
-        Doc => undef,
+        Pars => $all_pars . $yout_pars . $yerr_pars,
+        %all_args,
 	Code =>'
          GSLERR(bspline_linear_fit,($P(xin),$P(yin),$SIZE(n),$COMP(ncoeffs),$COMP(k),$P(xout),
           $P(yout),NULL,$P(yout_err),NULL,$SIZE(m)));
 ');
 
 pp_def('bspline_linear_fit_meat2',
-        Pars => 'double xin(n); double yin(n); double xout(m); double [o] yout(m);'
-          . ' double [o] yderiv(m); double [o] yout_deriv_err(m); double [o] yout_err(m)' ,
-        OtherPars => 'int ncoeffs; int k;',
-        Doc => undef,
+        Pars => $all_pars . $yout_pars . $yderiv_pars . $yerr_pars,
+        %all_args,
 	Code =>'
          GSLERR(bspline_linear_fit,($P(xin),$P(yin),$SIZE(n),$COMP(ncoeffs),$COMP(k),$P(xout),
           $P(yout),$P(yderiv),$P(yout_err),$P(yout_deriv_err),$SIZE(m)));
 ');
 
 pp_def('bspline_linear_fit_meat3',
-        Pars => 'double xin(n); double yin(n); double xout(m); '
-          . ' double [o] yderiv(m); double [o] yout_deriv_err(m)' ,
-        OtherPars => 'int ncoeffs; int k;',
-        Doc => undef,
+        Pars => $all_pars . $yderiv_pars,
+        %all_args,
 	Code =>'
          GSLERR(bspline_linear_fit,($P(xin),$P(yin),$SIZE(n),$COMP(ncoeffs),$COMP(k),$P(xout),
           NULL,$P(yderiv),NULL,$P(yout_deriv_err),$SIZE(m)));
