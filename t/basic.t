@@ -16,4 +16,7 @@ my $res = bspline_fit($x,$y, { yderiv => 1, ncoeffs => 6, k => 4 });
 is_pdl $res->{yderiv}, pdl '[-1.328339 -0.236205 0.262256 0.167047 -0.106917 -0.144721 0.053635 0.193123 -0.021286 -0.589593]';
 is_pdl $res->{yfit}, pdl '[0.842696 -0.378636 -0.274473 0.165734 0.183042 -0.059457 -0.168162 0.086621 0.278971 -0.180942]';
 
+eval { bspline_fit($x,$y, { yderiv => 1, ncoeffs => 12, k => 4 }) };
+like $@, qr/invalid argument/i;
+
 done_testing;

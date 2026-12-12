@@ -188,7 +188,7 @@ pp_addhdr('
 #include<gsl/gsl_errno.h>
 #include "gslerr.h"
 
-void bspline_linear_fit( double *xin, double *yin, int n, int ncoeffs, int k,
+int bspline_linear_fit( double *xin, double *yin, int n, int ncoeffs, int k,
                          double *xout, double *yout, double *yout_deriv,
                          double *yout_err, double *yout_deriv_err, int nout);
 
@@ -202,8 +202,8 @@ pp_def('bspline_linear_fit_meat1',
         OtherPars => 'int ncoeffs; int k;',
         Doc => undef,
 	Code =>'
-         bspline_linear_fit($P(xin),$P(yin),$SIZE(n),$COMP(ncoeffs),$COMP(k),$P(xout),
-          $P(yout),NULL,$P(yout_err),NULL,$SIZE(m));
+         GSLERR(bspline_linear_fit,($P(xin),$P(yin),$SIZE(n),$COMP(ncoeffs),$COMP(k),$P(xout),
+          $P(yout),NULL,$P(yout_err),NULL,$SIZE(m)));
 ');
 
 pp_def('bspline_linear_fit_meat2',
@@ -212,8 +212,8 @@ pp_def('bspline_linear_fit_meat2',
         OtherPars => 'int ncoeffs; int k;',
         Doc => undef,
 	Code =>'
-         bspline_linear_fit($P(xin),$P(yin),$SIZE(n),$COMP(ncoeffs),$COMP(k),$P(xout),
-          $P(yout),$P(yderiv),$P(yout_err),$P(yout_deriv_err),$SIZE(m));
+         GSLERR(bspline_linear_fit,($P(xin),$P(yin),$SIZE(n),$COMP(ncoeffs),$COMP(k),$P(xout),
+          $P(yout),$P(yderiv),$P(yout_err),$P(yout_deriv_err),$SIZE(m)));
 ');
 
 pp_def('bspline_linear_fit_meat3',
@@ -222,8 +222,8 @@ pp_def('bspline_linear_fit_meat3',
         OtherPars => 'int ncoeffs; int k;',
         Doc => undef,
 	Code =>'
-         bspline_linear_fit($P(xin),$P(yin),$SIZE(n),$COMP(ncoeffs),$COMP(k),$P(xout),
-          NULL,$P(yderiv),NULL,$P(yout_deriv_err),$SIZE(m));
+         GSLERR(bspline_linear_fit,($P(xin),$P(yin),$SIZE(n),$COMP(ncoeffs),$COMP(k),$P(xout),
+          NULL,$P(yderiv),NULL,$P(yout_deriv_err),$SIZE(m)));
 ');
 
 
@@ -257,5 +257,7 @@ bspl_DESTROY(bspline)
 
 ');
 
-#pp_export_nothing;
+pp_add_boot('gsl_set_error_handler_off();
+');
+
 pp_done();
