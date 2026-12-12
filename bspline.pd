@@ -208,7 +208,6 @@ pp_addhdr('
 */
 
 typedef gsl_bspline_workspace GslBsplineWorkspace;
-typedef gsl_bspline_deriv_workspace GslBsplineDerivWorkspace;
 
 ');
 
@@ -262,19 +261,6 @@ new_bspline (k,nbreak)
  OUTPUT:
   RETVAL
 
-GslBsplineDerivWorkspace *
-new_bspline_deriv (k)
-  size_t k
- CODE:
-  GslBsplineDerivWorkspace * bspline_deriv = NULL;
-  bspline_deriv = gsl_bspline_deriv_alloc(k);
-  if (bspline_deriv == NULL){
-    barf("new_bspline_deriv: Unable to allocate bspline derivative workspace.\n");
-  }
-  RETVAL = bspline_deriv;
- OUTPUT:
-  RETVAL
-
 MODULE = PDL::GSL::Bspline PACKAGE = GslBsplineWorkspacePtr PREFIX = bspl_
 
 void
@@ -283,15 +269,6 @@ bspl_DESTROY(bspline)
  CODE:
   fprintf(stderr, "Destroying bspline\n");
   gsl_bspline_free(bspline);
-
-
-MODULE = PDL::GSL::Bspline PACKAGE = GslBsplineDerivWorkspacePtr PREFIX = bspld_
-
-void
-bspld_DESTROY(bspline_deriv)
-  GslBsplineDerivWorkspace * bspline_deriv
- CODE:
-  gsl_bspline_deriv_free(bspline_deriv);
 
 ');
 
