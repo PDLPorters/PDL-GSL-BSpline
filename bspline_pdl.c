@@ -23,16 +23,15 @@ void bspline_linear_fit( double *xin, double *yin, int n, int ncoeffs, int k,
   //  fprintf(stderr, "n %d, nout %d, nbreak %d, ncoeffs %d, k %d\n",n, nout, nbreak, ncoeffs, k);
   bw = gsl_bspline_alloc(k, nbreak);
   B = gsl_vector_alloc(ncoeffs);
+  X = gsl_matrix_alloc(n, ncoeffs);
+  c = gsl_vector_alloc(ncoeffs);
+  cov = gsl_matrix_alloc(ncoeffs, ncoeffs);
+  mw = gsl_multifit_linear_alloc(n, ncoeffs);
   if (yout_deriv != NULL) {
     dB = gsl_matrix_alloc(ncoeffs, nderiv + 1);
     dB_nz = gsl_matrix_alloc(k, nderiv + 1);
   }
 
-  X = gsl_matrix_alloc(n, ncoeffs);
-  c = gsl_vector_alloc(ncoeffs);
-  cov = gsl_matrix_alloc(ncoeffs, ncoeffs);
-
-  mw = gsl_multifit_linear_alloc(n, ncoeffs);
   gsl_bspline_init_uniform(xin[0], xin[n-1], bw);
 
   /* construct the fit matrix X */
