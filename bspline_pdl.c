@@ -38,18 +38,10 @@ void bspline_linear_fit( double *xin, double *yin, int n, int ncoeffs, int k,
   gsl_bspline_init_uniform(xin[0], xin[n-1], bw);
 
   /* construct the fit matrix X */
-  for (i = 0; i < n; ++i)
-    {
-      /* compute B_j(xi) for all j */
-      gsl_bspline_eval(xin[i], B, bw);
-
-      /* fill in row i of X */
-      for (j = 0; j < ncoeffs; ++j)
-        {
-          double Bj = gsl_vector_get(B, j);
-          gsl_matrix_set(X, i, j, Bj);
-        }
-    }
+  for (i = 0; i < n; ++i) {
+    gsl_bspline_eval(xin[i], B, bw);
+    gsl_matrix_set_row(X, i, B);
+  }
   double chisq;
   gsl_multifit_linear(X, &yv.vector, c, cov, &chisq, mw);
 
