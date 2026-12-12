@@ -1,7 +1,6 @@
 use PDL::Core::Dev;
 use ExtUtils::MakeMaker;
 use Data::Dumper;
-PDL::Core::Dev->import();
 
 sub get_gsl_libs {
   warn << 'EOW' if ref $PDL::Config{GSL_LIBS};
@@ -18,7 +17,7 @@ EOW
 	  warn "\tno GSL include info (libgsl probably not available)\n\n");
   chomp $lib; chomp $inc;
 
-  # print STDERR "Lib: $lib\nInc: $inc\n";
+  print "Lib: $lib\nInc: $inc\n";
 
   return ($inc,$lib);
 }
@@ -32,10 +31,9 @@ $hash{VERSION_FROM} = 'bspline.pd';
 $hash{ABSTRACT_FROM} = 'bspline.pd';
 $hash{LICENSE} = 'perl';
 $hash{AUTHOR} = 'John Lapeyre <jlapeyre@cpan.org>';
-push @{$hash{LIBS}} , $GSL_libs;
-#push$hash{LIBS} => [ ' -lgsl ' ];
+push @{$hash{LIBS}}, $GSL_libs;
+$hash{INC} .= " $GSL_includes";
 $hash{PREREQ_PM}  = {
-    "Exporter" => 0,
     "PDL" => 0
 };
 
